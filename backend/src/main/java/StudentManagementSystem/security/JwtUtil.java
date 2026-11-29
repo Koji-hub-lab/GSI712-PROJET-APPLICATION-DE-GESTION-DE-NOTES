@@ -3,6 +3,7 @@ package StudentManagementSystem.security;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import StudentManagementSystem.entity.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
@@ -11,8 +12,14 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    private final String SECRET = "mysupersecretkeymysupersecretkey12345";
-    private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+    private final Key key;
+
+    public JwtUtil(@Value("${app.jwt.secret:}") String secret) {
+        if (secret == null || secret.getBytes().length < 32) {
+            throw new IllegalStateException("JWT_SECRET doit etre defini et contenir au moins 32 caracteres");
+        }
+        this.key = Keys.hmacShaKeyFor(secret.getBytes());
+    }
 
     // Token validity: 24 hours to reduce unexpected logouts during sessions
     private final long EXPIRATION = 1000L * 60 * 60 * 24;
