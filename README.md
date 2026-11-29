@@ -27,3 +27,12 @@ Le backend est basé sur le dépôt https://github.com/TheIbrahim-System/Student
 
 ## Équipe
 Projet GSI712 – [noms des membres]
+
+## Variables d'environnement
+Copier `backend/.env.example` en `backend/.env` (ignoré par Git), adapter les valeurs, puis lancer le backend :
+
+    cd backend
+    set -a; source .env; set +a
+    ./mvnw spring-boot:run
+
+`JWT_SECRET` doit contenir au moins 32 caractères. Pour en générer une : `openssl rand -hex 32`.
