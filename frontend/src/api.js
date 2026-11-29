@@ -5,11 +5,11 @@ const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://loca
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
+  if (token && !config.url.startsWith('/auth/')) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 api.interceptors.response.use((r) => r, (err) => {
-  if (err.response?.status === 401 && !err.config.url.includes('/auth/')) { localStorage.clear(); window.location.href = '/' }
+  if ([401, 403].includes(err.response?.status) && !err.config.url.includes('/auth/')) { localStorage.clear(); window.location.href = '/' }
   return Promise.reject(err)
 })
 
