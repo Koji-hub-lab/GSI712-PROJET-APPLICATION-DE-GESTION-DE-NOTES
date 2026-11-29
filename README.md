@@ -20,7 +20,12 @@ Frontend (http://localhost:5173) :
     npm run dev
 
 ## Premier compte
-Au premier lancement, si aucun super admin n'existe, la première connexion sur l'onglet Administration crée le compte avec les identifiants saisis (comportement à supprimer avant tout déploiement).
+Aucun compte n'est créé automatiquement. Démarrer le backend avec un jeton, puis créer le super admin une seule fois :
+
+    BOOTSTRAP_TOKEN=un-secret-long ./mvnw spring-boot:run
+    curl -X POST http://localhost:8080/auth/bootstrap -H "Content-Type: application/json" -H "X-Bootstrap-Token: un-secret-long" -d '{"email":"admin@estlc.cm","password":"mot-de-passe-solide"}'
+
+Sans BOOTSTRAP_TOKEN, cette route est désactivée.
 
 ## Crédits
 Le backend est basé sur le dépôt https://github.com/TheIbrahim-System/Student-Management-System (aucune licence déclarée par l'auteur). Le frontend a été réalisé pour ce projet.
