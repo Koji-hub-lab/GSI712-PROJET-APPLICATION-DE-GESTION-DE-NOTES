@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import api, { getUser, roleGroup, unwrap, asList } from '../api'
+import Insights from './Insights'
 
 const LABELS = { totalCourses: 'Cours', totalGrades: 'Notes', totalStudents: 'Étudiants', totalTeachers: 'Enseignants',
   students: 'Étudiants', teachers: 'Enseignants', courses: 'Cours', subjects: 'Matières', enrollments: 'Inscriptions' }
@@ -33,6 +34,7 @@ export default function Dashboard() {
           )}
         </section>
       )}
+      <Insights group={group} user={user} />
     </>
   )
 }

@@ -145,3 +145,10 @@ td .btn.small{height:38px}
   .sheet{border:0;padding:0;max-width:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ===== Graphiques et indicateurs d'évolution ===== */
+.section-title{font-family:var(--serif);font-size:22px;margin:30px 0 14px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.charts .box{margin-bottom:0}
+.delta{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:13px;font-weight:600}
+.delta.up{color:#0b7a45}.delta.down{color:#b3261e}.delta.flat{color:var(--muted);font-weight:500}
