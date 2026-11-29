@@ -1,0 +1,11 @@
+/* Écrans Sessions d'examen et Journal d'audit (complète gestion.css) */
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.toolbar .hint{margin:0}
+td small{color:var(--muted)}
+.warn-txt{color:#7a5b00!important;font-weight:600}
+.check{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:600;font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--g800)}
+.toolbar .date{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.toolbar input[type=date]{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink)}
+.toolbar input[type=date]:focus{outline:0;border-color:var(--g500);box-shadow:0 0 0 3px rgba(0,166,81,.18)}
+.btn.small:disabled{opacity:.45;cursor:not-allowed}

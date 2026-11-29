@@ -1,0 +1,27 @@
+/* Écrans Profil et Inscription aux cours (complète gestion.css) */
+.profil-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.profil-large{grid-column:1 / -1}
+.mdp-form{max-width:420px}
+.fm{display:grid;gap:6px;margin-bottom:14px}
+.fm label{font-weight:600;font-size:14px}
+.fm input{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);min-width:0}
+.fm input:focus{outline:0;border-color:var(--g500);box-shadow:0 0 0 3px rgba(0,166,81,.18)}
+.fm input[readonly]{background:#f1f5f3;color:var(--muted);cursor:not-allowed}
+.fm input[aria-invalid=true]{border-color:#c0392b}
+.msg-err{color:#8a1c12;font-size:13px}
+.hint svg{vertical-align:-2px}
+.alert{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:10px;margin:0 0 14px;font-weight:600}
+.alert.ok{background:#e6f4ec;color:var(--g700)}
+.alert.warn{background:#fdf3d4;color:#7a5b00}
+.resume-insc{display:flex;gap:32px;flex-wrap:wrap}
+.resume-insc div{display:grid;gap:2px}
+.resume-insc span{color:var(--muted);font-size:14px}
+.resume-insc b{font-size:20px}
+.resume-insc b.bad{color:#8a1c12}
+.ue-row td{background:#eef3f0;font-weight:700;color:var(--g700)}
+td input[type=checkbox]{width:18px;height:18px;accent-color:var(--g800)}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.actions .hint{margin:0}
+@media (max-width:860px){.profil-grid{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:600;font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--g800)}
