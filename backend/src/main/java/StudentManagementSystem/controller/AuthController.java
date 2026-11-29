@@ -1,5 +1,8 @@
 package StudentManagementSystem.controller;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.RequestHeader;
+
 
 import StudentManagementSystem.dto.ApiResponse;
 import StudentManagementSystem.entity.Role;
@@ -28,6 +31,9 @@ public class AuthController {
     private final JwtUtil jwtUtil;
     private final PasswordEncoder passwordEncoder;
 
+    @Value("${app.bootstrap.token:}")
+    private String bootstrapToken;
+
     @PostMapping("/login")
     public ApiResponse<Map<String, Object>> login(@RequestBody Map<String, String> request) {
 
@@ -37,19 +43,7 @@ public class AuthController {
         User user = userRepository.findByEmail(email);
 
         if (user == null) {
-            if (!userRepository.existsByRole(Role.SUPER_ADMIN)) {
-                User admin = new User();
-                admin.setEmail(email);
-                admin.setUsername(email);
-                admin.setName("Super Admin");
-                admin.setRole(Role.SUPER_ADMIN);
-                admin.setPassword(passwordEncoder.encode(password));
-                admin.setActive(true);
-                userRepository.save(admin);
-                user = admin;
-            } else {
-                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
-            }
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
 
         if (!passwordEncoder.matches(password, user.getPassword())) {
@@ -76,13 +70,21 @@ public class AuthController {
     }
 
     @PostMapping("/bootstrap")
-    public ApiResponse<?> bootstrap(@RequestBody(required = false) Map<String, String> request) {
+    public ApiResponse<?> bootstrap(@RequestBody(required = false) Map<String, String> request,
+                                    @RequestHeader(value = "X-Bootstrap-Token", required = false) String bootstrapHeader) {
+        if (bootstrapToken == null || bootstrapToken.isBlank() || bootstrapHeader == null
+                || !java.security.MessageDigest.isEqual(bootstrapToken.getBytes(), bootstrapHeader.getBytes())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bootstrap disabled or invalid token");
+        }
+        if (request == null || request.get("email") == null || request.get("password") == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "email and password are required");
+        }
         if (userRepository.existsByRole(Role.SUPER_ADMIN)) {
             return ApiResponse.error("Super admin already exists");
         }
-        String email = request != null && request.get("email") != null ? request.get("email") : "admin@example.com";
+        String email = request.get("email");
         String name = request != null && request.get("name") != null ? request.get("name") : "Super Admin";
-        String password = request != null && request.get("password") != null ? request.get("password") : "Admin@123";
+        String password = request.get("password");
 
         User admin = new User();
         admin.setEmail(email);
