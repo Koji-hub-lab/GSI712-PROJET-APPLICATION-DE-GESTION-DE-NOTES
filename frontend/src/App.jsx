@@ -12,8 +12,8 @@ import Transcript from './pages/Transcript'
 import { roleGroup } from './api'
 
 function Guard({ group, children }) {
-  const role = localStorage.getItem('role')
-  if (!localStorage.getItem('token') || !role) return <Navigate to="/" replace />
+  const role = localStorage.getItem('estlc_role')
+  if (!localStorage.getItem('estlc_token') || !role) return <Navigate to="/" replace />
   return roleGroup(role) === group ? children : <Navigate to={'/' + roleGroup(role)} replace />
 }
 const page = (group, el) => <Guard group={group}><Layout group={group}>{el}</Layout></Guard>
